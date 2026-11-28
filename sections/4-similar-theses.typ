@@ -22,5 +22,29 @@ _What it is._ Apache IoTDB is an open-source time-series database made of a nati
 and an engine that handles delayed data arrival and queries @wang2025apacheiotdb. 
 
 _How it works._ IoTDB organizes data in a tree of devices and sensors. TsFile stores each series in a compact, encoded, column-oriented 
-layout and indexes it by device @wang2025apacheiotdb. The engine is designed to handle readings that arrive late or out of order, 
+layout and indexes it by device. The engine is designed to handle readings that arrive late or out of order, 
 and to process queries efficiently @wang2025apacheiotdb.
+
+_What is different._ IoTDB is a full-featured system that also covers distributed deployment, advanced analysis 
+and out-of-order data, and the implementation is in Java. Our engine has a much smaller scope: it assumes readings arrive in time order 
+and are appended, so it needs no out-of-order handling and no complex compaction, which keeps it small enough for strict RAM
+and disk budgets.
+
+== EmbedDB
+
+_What it is._ EmbedDB is an embedded, key-value time-series database used on the smallest devices with extremely limited amount of 
+computing power @schoenit2024embeddb.
+
+_How it works._ Records are stored as key-value pairs, where the timestamp acts as the key, and data can be searched both by 
+timestamp and by value. The developer pre-allocates all memory the system uses, including its page buffers, so the memory 
+footprint is known in advance and can be as low as 4 KB of RAM. Simple SQL queries such as filtering and aggregation are also supported.
+EmbedDB runs on resource-constrained devices such as Arduino boards, where SQLite cannot run. Authors also claim that on 
+Raspberry Pi EmbedDB is 5 times faster for time series query processing and runs with high performance on Arduino-based 
+systems that SQLite and other previous systems cannot @embeddb2024longer.
+
+_What is different._ EmbedDB is designed to work with devices that are too small too run SQLite and usually do not have an operating
+system. Our system on the other hand requires Linux and is not expected to work on "bare-metal". EmbedDB avoids WAL and uses page
+buffers instead that buffer the current page in memory before writing to storage. Unflushed records sitting in volatile 
+SRAM are lost during a sudden power cut. Also, EmbedDB indexes data with a spline-based key index and per-page bitmaps 
+for values, whereas we store min, max, sum and count in each block header so that many aggregate queries can be answered 
+without reading the data.
