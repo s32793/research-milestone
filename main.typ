@@ -10,5 +10,6 @@
 #include "sections/2-research-methods.typ"
 #include "sections/3-similar-solutions.typ"
 #include "sections/4-similar-theses.typ"
+#include "sections/5-comparison-table.typ"
 
 #bibliography("refs.bib", style: "ieee")  
