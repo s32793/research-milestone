@@ -2,6 +2,11 @@
 
 == Gorilla
 
+#figure(
+  image("/figures/grorila.png", width: 20%),
+  caption: [Facebook Gorila logo]
+)
+
 _What it is._ The in-memory TSDB developed by Facebook (Meta) for real-time system health and performance monitoring. 
 The database acts as a fast write-through cache for recent monitoring metrics before persisting older 
 data to long-term storage like HBase @pelkonen2015gorilla.
@@ -17,6 +22,11 @@ our implementation will use purely embedded design - the in-memory layer acting 
 and persistent local disk storage.
 
 == Apache IoTDB
+
+#figure(
+  image("/figures/apacheiotdb.png", width: 30%),
+  caption: [Apache IoTDB logo]
+)
 
 _What it is._ Apache IoTDB is an open-source time-series database made of a native file format, TsFile, with specially designed encoding, 
 and an engine that handles delayed data arrival and queries @wang2025apacheiotdb. 

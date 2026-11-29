@@ -27,22 +27,37 @@ The usage of B-Trees become bottlenech for high-volume time-series data because 
 == DuckDB
 
 #figure(
-  image("/figures/DuckDB-logo-2025.svg", width: 30%),
+  image("/figures/duck.svg", width: 25%),
   caption: [DuckDB logo]
 )
 
+_DuckDB_ is an embedded analytical database designed to run directly inside the host application without a separate server, storing persistent data in a single local file. While sharing _SQLite_ zero-dependecny deployemnt model. It is internaly achitectured for fast columnar scans and aggregations.
 
-== InfluxDB
+Internally, _DuckDB_ organizes data into horizontal groups stored by columns rather than by rows. That layout reduces I/O on wide or high-cardinality tables when queries read and aggregate only a few columns at a time. This design also makes column-wise compression—such as bit-packing, run-length encoding, and dictionary or ZSTD compression—more effective because values within a single column share the same type and distribution.
+
+For continuous sensor logging on constrained devices, _DuckDB_ excels when edge
+software needs fast local aggregations, multi-channel analytics, or compressed
+historical queries without leaving the process. However, high-frequency single
+writes, columnar memory buffers, and the lack of native time partitioning or
+timestamp/float time-series encodings make it less efficient for continuous data collection than a dedicated time-series engine.
+
+
+== VictoriaMetrics
 
 #figure(
-  image("/figures/influxdb-logo-png_seeklogo-521173.png", width: 40%),
-  caption: [InfluxDB logo]
+  image("/figures/victoriametrics.webp", width: 15%),
+  caption: [VictoriaMetrics logo]
 )
+_VictoriaMetrics_ is a fast, scalable, open-source solution designed for storing and querying high-volume metrics data. It is available in both single-node and shared-nothing cluster deployments. _VictoriaMetrics_ is widely used in containerized production environments due to its high resource efficiency compared to competitors.
+
+Its storage engine vmstorage buffers incoming metrics in memory, flushes them to disk as immutable files called parts grouped into time partitions, and merges them in the background. A separate index (IndexDB) maps metric names and labels to internal series IDs so queries can find matching data quickly.
+
+It is fast because it shrinks disk and I/O overhead by converting decimal floats into scaled 64-bit integers and applying delta/delta-of-delta encoding followed by ZSTD compression. Instead of keeping large uncompressed series structures in RAM like other solutions' in-memory head blocks, VictoriaMetrics rapidly flushes data to sequential on-disk parts and relies on the OS page cache, avoiding heavy garbage collection pauses under high cardinality.
 
 == Tsink
 
 #figure(
-  image("/figures/logo.svg", width: 30%),
+  image("/figures/tsink.svg", width: 40%),
   caption: [Tsink logo]
 )
 
