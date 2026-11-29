@@ -31,7 +31,7 @@ The usage of B-Trees become bottlenech for high-volume time-series data because 
   caption: [DuckDB logo]
 )
 
-_DuckDB_ is an embedded analytical database designed to run directly inside the host application without a separate server, storing persistent data in a single local file. While sharing _SQLite_ zero-dependecny deployemnt model. It is internaly achitectured for fast columnar scans and aggregations.
+_DuckDB_ is an embedded analytical database designed to run directly inside the host application without a separate server, storing persistent data in a single local file. While sharing _SQLite_ zero-dependecny deployemnt model. It is internaly achitectured for fast columnar scans and aggregations. @raasveldt2019duckdb
 
 Internally, _DuckDB_ organizes data into horizontal groups stored by columns rather than by rows. That layout reduces I/O on wide or high-cardinality tables when queries read and aggregate only a few columns at a time. This design also makes column-wise compression—such as bit-packing, run-length encoding, and dictionary or ZSTD compression—more effective because values within a single column share the same type and distribution.
 
@@ -48,7 +48,7 @@ timestamp/float time-series encodings make it less efficient for continuous data
   image("/figures/victoriametrics.webp", width: 15%),
   caption: [VictoriaMetrics logo]
 )
-_VictoriaMetrics_ is a fast, scalable, open-source solution designed for storing and querying high-volume metrics data. It is available in both single-node and shared-nothing cluster deployments. _VictoriaMetrics_ is widely used in containerized production environments due to its high resource efficiency compared to competitors.
+_VictoriaMetrics_ is a fast, scalable, open-source solution designed for storing and querying high-volume metrics data. It is available in both single-node and shared-nothing cluster deployments. _VictoriaMetrics_ is widely used in containerized production environments due to its high resource efficiency compared to competitors. @victoriametrics_docs
 
 Its storage engine vmstorage buffers incoming metrics in memory, flushes them to disk as immutable files called parts grouped into time partitions, and merges them in the background. A separate index (IndexDB) maps metric names and labels to internal series IDs so queries can find matching data quickly.
 
